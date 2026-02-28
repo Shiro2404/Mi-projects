@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@layer base {
+    body {
+        @apply antialiased overflow-x-hidden text-slate-800 bg-slate-50;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        @apply bg-slate-300 rounded-lg dark:bg-slate-700;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        @apply bg-slate-400 dark:bg-slate-600;
+    }
+}
+
+@layer utilities {
+    .animate-float {
+        animation: float 6s ease-in-out infinite;
+    }
+
+    .animate-pulse-slow {
+        animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    /* Corporate Panels */
+    .glass-panel {
+        @apply bg-white border border-slate-200 shadow-sm rounded-xl;
+    }
+
+    .glass-panel-dark {
+        @apply bg-slate-900 border border-slate-800 shadow-lg rounded-xl text-slate-100;
+    }
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: .7;
+    }
+}
+
+@layer utilities {
+
+    /* Keep these for backward compatibility in components until they are cleaned up */
+    .animate-spin-slow {
+        animation: spin-slow 12s linear infinite;
+    }
+
+    .animate-gradient-x {
+        animation: none;
+        /* Disabled for corporate look */
+    }
+
+    .animate-bounce-soft {
+        animation: float 6s ease-in-out infinite;
+        /* Replaced with float */
+    }
+
+    .text-glow-emerald {
+        text-shadow: none;
+        /* Disabled for corporate look */
+    }
+
+    .text-glow-yellow {
+        text-shadow: none;
+        /* Disabled for corporate look */
+    }
+
+    .hidden-pulse {
+        animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+}

@@ -1,0 +1,6 @@
+{
+  "appId": "com.miflota.app",
+  "appName": "Mi Flota",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}
